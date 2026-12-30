@@ -1,5 +1,6 @@
 package mx.edu.tecdesotware.Market_Backend.web.controller;
 
+import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -83,9 +84,9 @@ public class ProductController {
             )
     )
     @ApiResponse(responseCode = "201", description = "Product created successfully")
-    @ApiResponse(responseCode = "400", description = "Invalid product data (e.g. categoryId does not exist)")
+    @ApiResponse(responseCode = "400", description = "Invalid product data (e.g. categoryId does not exist or price is negative)")
     @ApiResponse(responseCode = "500", description = "Internal server error")
-    public ResponseEntity<Product> save(@RequestBody Product product) {
+    public ResponseEntity<Product> save(@Valid @RequestBody Product product) {
         return new ResponseEntity<>(productService.save(product), HttpStatus.CREATED);
     }
 

@@ -1,5 +1,6 @@
 package mx.edu.tecdesotware.Market_Backend.web.controller;
 
+import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -80,9 +81,9 @@ public class PurchaseController {
             )
     )
     @ApiResponse(responseCode = "201", description = "Purchase created successfully")
-    @ApiResponse(responseCode = "400", description = "Invalid purchase data (e.g. clientId or productId does not exist)")
+    @ApiResponse(responseCode = "400", description = "Invalid purchase data (e.g. clientId does not exist or items is empty)")
     @ApiResponse(responseCode = "500", description = "Internal server error")
-    public ResponseEntity<Purchase> save(@RequestBody Purchase purchase) {
+    public ResponseEntity<Purchase> save(@Valid @RequestBody Purchase purchase) {
         return new ResponseEntity<>(purchaseService.save(purchase), HttpStatus.CREATED);
     }
 }

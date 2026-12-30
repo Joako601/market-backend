@@ -1,11 +1,15 @@
 package mx.edu.tecdesotware.Market_Backend.domain;
 
+import jakarta.validation.constraints.PositiveOrZero;
+
 public class Product {
 
     private int productId;
     private String name;
     private int categoryId;
+    @PositiveOrZero
     private int price;
+    @PositiveOrZero
     private int stock;
     private boolean active;
     private Category category;

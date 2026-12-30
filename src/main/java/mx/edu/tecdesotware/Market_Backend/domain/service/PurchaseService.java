@@ -23,6 +23,8 @@ public class PurchaseService {
     }
 
     public Purchase save(Purchase purchase) {
+        // The database generates the ID. A client-supplied one would overwrite that purchase.
+        purchase.setPurchaseId(0);
         return purchaseRepository.save(purchase);
     }
 }

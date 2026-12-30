@@ -27,6 +27,8 @@ public class ProductService {
     }
 
     public Product save(Product product) {
+        // The database generates the ID. A client-supplied one would overwrite that product.
+        product.setProductId(0);
         return productRepository.save(product);
     }
 
