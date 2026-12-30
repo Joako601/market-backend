@@ -1,5 +1,8 @@
 package mx.edu.tecdesotware.Market_Backend.domain;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -11,7 +14,8 @@ public class Purchase {
     private String paymentMethod;
     private String comment;
     private String state;
-    private List<PurchaseItem> items;
+    @NotEmpty
+    private List<@NotNull @Valid PurchaseItem> items;
 
     public int getPurchaseId() { return purchaseId; }
     public void setPurchaseId(int purchaseId) { this.purchaseId = purchaseId; }

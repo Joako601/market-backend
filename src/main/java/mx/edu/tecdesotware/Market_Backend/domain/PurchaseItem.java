@@ -1,9 +1,14 @@
 package mx.edu.tecdesotware.Market_Backend.domain;
 
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+
 public class PurchaseItem {
 
     private int productId;
+    @Positive
     private int quantity;
+    @PositiveOrZero
     private double total;
     private boolean active;
 
